@@ -1,0 +1,11 @@
+Model Information:
+* title:	Hina doll ver.2
+* source:	https://sketchfab.com/3d-models/hina-doll-ver2-986355fd08bc472b8e5cc18b01e2c152
+* author:	anyu_0222 (https://sketchfab.com/anyu0225)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Hina doll ver.2" (https://sketchfab.com/3d-models/hina-doll-ver2-986355fd08bc472b8e5cc18b01e2c152) by anyu_0222 (https://sketchfab.com/anyu0225) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
