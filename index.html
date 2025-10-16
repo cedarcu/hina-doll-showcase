@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Hina Dolls | An Artisanal Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Inter:wght@400&family=Noto+Sans+JP:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Design System Palette */
+            --primary-color: #8C2B4B; /* Deep cherry blossom pink */
+            --secondary-color: #2A3F54; /* Rich indigo blue */
+            --accent-color: #D4AF37;   /* Subtle gold */
+            --bg-color: #FDFBF7;       /* Warm, textured off-white */
+            --text-color: #333333;     /* Dark charcoal */
+            --header-height: 70px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .logo {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 600;
+        }
+
+        /* --- Sketchfab 3D Embed --- */
+        #sketchfab-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1;
+            /* Allow mouse events to interact with the iframe */
+        }
+
+        #sketchfab-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(253, 251, 247, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 10;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .lang-switcher {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .lang-switcher span {
+             opacity: 0.6;
+        }
+        .lang-switcher span.active {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Main Content --- */
+        main {
+            position: relative;
+            z-index: 5;
+        }
+        
+        .content-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 120px 2rem;
+            min-height: 80vh;
+            margin-bottom: 4rem;
+            
+            /* Bevel Glass Effect */
+            background: linear-gradient(135deg, rgba(253, 251, 247, 0.6), rgba(253, 251, 247, 0.4));
+            backdrop-filter: blur(8px) saturate(120%);
+            -webkit-backdrop-filter: blur(8px) saturate(120%);
+            border-radius: 16px;
+            border: 1px solid transparent;
+            border-top-color: rgba(255, 255, 255, 0.5);
+            border-left-color: rgba(255, 255, 255, 0.5);
+            border-bottom-color: rgba(0, 0, 0, 0.1);
+            border-right-color: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(42, 63, 84, 0.15);
+        }
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: none;
+            backdrop-filter: none;
+            border: none;
+            box-shadow: none;
+            margin-bottom: 0;
+        }
+
+        .home-content {
+            max-width: 550px;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .home-content p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            color: var(--secondary-color);
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- Author Section --- */
+        #author {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        #author .author-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        #author h2 {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+        
+        #author h2::after {
+            margin: 15px 0 0;
+        }
+
+        /* --- Shop Section (Horizontal Carousel) --- */
+        #shop h2 {
+            text-align: center;
+        }
+        .shop-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 2rem;
+            padding-bottom: 2rem; /* For scrollbar */
+        }
+        .shop-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .shop-carousel::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        .shop-carousel::-webkit-scrollbar-track {
+            background: #eee;
+            border-radius: 4px;
+        }
+
+        .shop-item {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            text-align: center;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .shop-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(42, 63, 84, 0.1);
+        }
+
+        .shop-item img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background-color: #f0f0f0;
+        }
+        
+        .shop-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* --- Blog Grid --- */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-post {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(42, 63, 84, 0.1);
+        }
+        .blog-post img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .blog-content {
+            padding: 1.5rem;
+        }
+        .blog-post a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            columns: 3 250px;
+            column-gap: 1.5rem;
+        }
+
+        .gallery-item {
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            display: inline-block;
+            width: 100%;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(42, 63, 84, 0.15);
+        }
+
+        .gallery-item:hover img {
+            animation-play-state: paused;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+        }
+
+        @keyframes ken-burns-1 {
+            0% { transform: scale(1.0) translate(0, 0); }
+            50% { transform: scale(1.15) translate(-3%, 3%); }
+            100% { transform: scale(1.0) translate(0, 0); }
+        }
+
+        @keyframes ken-burns-2 {
+            0% { transform: scale(1.0) translate(0, 0); }
+            50% { transform: scale(1.15) translate(3%, -3%); }
+            100% { transform: scale(1.0) translate(0, 0); }
+        }
+
+        /* --- Contact Form --- */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        input, textarea, button {
+            padding: 1rem 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(140, 43, 75, 0.3);
+        }
+
+        button {
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #6a2039;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 4rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 2rem;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-column h4 {
+            font-family: 'Noto Serif JP', serif;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-column a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        .footer-column a:hover {
+            opacity: 1;
+        }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 2rem auto 0;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="sketchfab-container">
+        <iframe title="Hina doll" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/2d0f3ad7520f4bc78a661fbe1d675a4a/embed?autospin=1&autostart=1&preload=1&transparent=1&ui_controls=0&ui_infos=0&ui_watermark=0"></iframe>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">雛人形</div>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#author">Author</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="lang-switcher">
+                    <span class="active">EN</span> / <span>JP</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="content-section">
+            <div class="home-content">
+                <h1>Crafting Eternity: The Legacy of Hina Dolls</h1>
+                <p>Experience generations of artistry in every detail. Scroll to discover the stories behind the craft.</p>
+            </div>
+        </section>
+        
+        <section id="author" class="content-section">
+            <div class="author-image">
+                <img src="https://placehold.co/600x700/2A3F54/FDFBF7?text=Artisan" alt="A master artisan working on a Hina doll">
+            </div>
+            <div class="author-text">
+                <h2>The Artisan's Hands</h2>
+                <p>For over three generations, our family has dedicated itself to the art of Hina doll making in the historic heart of Kyoto. We blend timeless techniques passed down through our lineage with a modern sensibility to create heirlooms that will be cherished for years to come.</p>
+                <a href="#author" class="cta-button">Meet The Artisan</a>
+            </div>
+        </section>
+
+        <section id="shop" class="content-section">
+            <h2>Our Collections</h2>
+            <div class="shop-carousel">
+                <div class="shop-item">
+                    <img src="https://placehold.co/400x400/8C2B4B/FDFBF7?text=Imperial+Pair" alt="Hina Doll Set 1">
+                    <h3>Imperial Pair "Dairi-bina"</h3>
+                    <p>The heart of any Hina display.</p>
+                    <span class="price">$1,200</span>
+                </div>
+                <div class="shop-item">
+                    <img src="https://placehold.co/400x400/2A3F54/FDFBF7?text=Court+Ladies" alt="Hina Doll Set 2">
+                    <h3>Three Court Ladies</h3>
+                    <p>Adding grace and beauty.</p>
+                    <span class="price">$850</span>
+                </div>
+                <div class="shop-item">
+                    <img src="https://placehold.co/400x400/8C2B4B/FDFBF7?text=Musicians" alt="Hina Doll Set 3">
+                    <h3>Five Musicians "Gonin-bayashi"</h3>
+                    <p>The court's orchestra.</p>
+                    <span class="price">$1,100</span>
+                </div>
+                 <div class="shop-item">
+                    <img src="https://placehold.co/400x400/2A3F54/FDFBF7?text=Full+Dais" alt="Hina Doll Set 4">
+                    <h3>The Complete Dais</h3>
+                    <p>A magnificent heirloom set.</p>
+                    <span class="price">$4,500</span>
+                </div>
+            </div>
+        </section>
+        
+        <section id="gallery" class="content-section">
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x700/8C2B4B/FDFBF7?text=Details" alt="Detailed shot of a Hina doll's kimono">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/2A3F54/FDFBF7?text=The+Court" alt="A full Hina doll display">
+                </div>
+                <div class="gallery-item">
+                     <img src="https://placehold.co/500x800/8C2B4B/FDFBF7?text=Artisan's+Studio" alt="The artisan's workshop">
+                </div>
+                <div class="gallery-item">
+                     <img src="https://placehold.co/500x600/2A3F54/FDFBF7?text=Empress" alt="Close up of the Empress doll">
+                </div>
+                <div class="gallery-item">
+                     <img src="https://placehold.co/500x500/8C2B4B/FDFBF7?text=Headdress" alt="Detailed headdress of a Hina doll">
+                </div>
+                <div class="gallery-item">
+                     <img src="https://placehold.co/500x750/2A3F54/FDFBF7?text=Emperor" alt="Close up of the Emperor doll">
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="content-section">
+            <h2>From Our Journal</h2>
+            <div class="blog-grid">
+                <div class="blog-post">
+                    <img src="https://placehold.co/600x400/2A3F54/FDFBF7?text=History" alt="Historic drawing of Hinamatsuri">
+                    <div class="blog-content">
+                        <h3>The Deep History of Hina Matsuri</h3>
+                        <p>Explore the thousand-year origins of the Doll's Festival and its cultural significance in Japan.</p>
+                        <a href="#">Read More &rarr;</a>
+                    </div>
+                </div>
+                <div class="blog-post">
+                     <img src="https://placehold.co/600x400/8C2B4B/FDFBF7?text=Craftsmanship" alt="Close up of kimono fabric">
+                    <div class="blog-content">
+                        <h3>The 12 Layers of a Jūnihitoe</h3>
+                        <p>A look into the intricate kimono worn by the Empress doll, a symbol of Heian period elegance.</p>
+                        <a href="#">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <h2>Get in Touch</h2>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Hina Doll Atelier</h4>
+                <p>Crafting heirlooms in Kyoto, Japan since 1952.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#author">Author</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                 <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+             <div class="footer-column">
+                <h4>Legal</h4>
+                 <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Hina Doll Atelier. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // --- Gallery Animation ---
+        function animateGallery() {
+            const galleryImages = document.querySelectorAll('.gallery-item img');
+            const animations = ['ken-burns-1', 'ken-burns-2'];
+
+            galleryImages.forEach(img => {
+                const duration = Math.random() * 20 + 15; // Random duration between 15s and 35s
+                const delay = Math.random() * 5;      // Random delay up to 5s
+                const animation = animations[Math.floor(Math.random() * animations.length)];
+                const direction = Math.random() > 0.5 ? 'normal' : 'reverse';
+
+                img.style.animation = `${animation} ${duration}s ease-in-out ${delay}s infinite alternate ${direction}`;
+            });
+        }
+        // Run the gallery animation when the page is loaded
+        window.addEventListener('load', animateGallery);
+    </script>
+</body>
+</html>
+
