@@ -50,7 +50,6 @@
             width: 100%;
             height: 100vh;
             z-index: 1;
-            /* Allow mouse events to interact with the iframe */
         }
 
         #sketchfab-container iframe {
@@ -88,6 +87,7 @@
         .logo {
             font-size: 1.8rem;
             color: var(--primary-color);
+            text-decoration: none;
         }
 
         .nav-links {
@@ -233,26 +233,26 @@
             box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
         }
 
-        /* --- Author Section --- */
-        #author {
+        /* --- Featured Artisan Section --- */
+        #featured-artisan {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
             align-items: center;
         }
 
-        #author .author-image img {
+        #featured-artisan .author-image img {
             width: 100%;
             border-radius: 12px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
         }
         
-        #author h2 {
+        #featured-artisan h2 {
             text-align: left;
             margin-bottom: 1.5rem;
         }
         
-        #author h2::after {
+        #featured-artisan h2::after {
             margin: 15px 0 0;
         }
 
@@ -394,40 +394,16 @@
         }
 
         /* --- Contact Form --- */
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+        #contact-form-container {
             max-width: 700px;
             margin: 0 auto;
         }
 
-        input, textarea, button {
-            padding: 1rem 1.2rem;
-            border: 1px solid #ddd;
+        #contact-form-container iframe {
+            width: 100%;
+            height: 850px; /* Adjust height as needed for your form */
             border-radius: 8px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: box-shadow 0.3s ease;
-        }
-        
-        input:focus, textarea:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(140, 43, 75, 0.3);
-        }
-
-        button {
-            border: none;
-            background-color: var(--primary-color);
-            color: white;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        button:hover {
-            background-color: #6a2039;
+            border: 1px solid rgba(0, 0, 0, 0.1);
         }
         
         /* --- Footer --- */
@@ -489,14 +465,14 @@
 
     <header>
         <nav>
-            <div class="logo">雛人形</div>
+            <a href="index.html" class="logo">雛人形</a>
             <div class="nav-right">
                 <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="#shop">Shop</a></li>
                     <li><a href="#gallery">Gallery</a></li>
                     <li><a href="#blog">Blog</a></li>
-                    <li><a href="#author">Author</a></li>
+                    <li><a href="author.html">Author</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div class="lang-switcher">
@@ -514,14 +490,14 @@
             </div>
         </section>
         
-        <section id="author" class="content-section">
+        <section id="featured-artisan" class="content-section">
             <div class="author-image">
                 <img src="https://placehold.co/600x700/2A3F54/FDFBF7?text=Artisan" alt="A master artisan working on a Hina doll">
             </div>
             <div class="author-text">
                 <h2>The Artisan's Hands</h2>
-                <p>For over three generations, our family has dedicated itself to the art of Hina doll making in the historic heart of Kyoto. We blend timeless techniques passed down through our lineage with a modern sensibility to create heirlooms that will be cherished for years to come.</p>
-                <a href="#author" class="cta-button">Meet The Artisan</a>
+                <p>For over three generations, our family has dedicated itself to the art of Hina doll making in the historic heart of Kyoto. We blend timeless techniques with a modern sensibility to create heirlooms that will be cherished for years to come.</p>
+                <a href="author.html" class="cta-button">Meet The Artisan</a>
             </div>
         </section>
 
@@ -603,12 +579,9 @@
 
         <section id="contact" class="content-section">
             <h2>Get in Touch</h2>
-            <form>
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea placeholder="Your Message" rows="5" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
+            <div id="contact-form-container">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSenMd07no7A-p3iMASi654alzpFsnS1JmTJ53zBxMr1Nf9rvg/viewform?embedded=true">Loading…</iframe>
+            </div>
         </section>
     </main>
 
@@ -624,7 +597,7 @@
                     <li><a href="#shop">Shop</a></li>
                     <li><a href="#gallery">Gallery</a></li>
                     <li><a href="#blog">Blog</a></li>
-                    <li><a href="#author">Author</a></li>
+                    <li><a href="author.html">Author</a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -640,7 +613,7 @@
                  <ul>
                     <li><a href="#">Privacy Policy</a></li>
                     <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
                 </ul>
             </div>
         </div>
